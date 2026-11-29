@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8" />
+	<title>RouterLang</title>
+	<style>
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			width: 320px;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background: #0f172a;
+			color: #f8fafc;
+			padding: 16px;
+		}
+		.header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 14px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid #1e293b;
+		}
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+		.brand img { width: 24px; height: 24px; border-radius: 6px; }
+		.brand h1 { font-size: 16px; font-weight: 700; color: #fff; }
+		.badge {
+			font-size: 11px;
+			background: #1e293b;
+			color: #94a3b8;
+			padding: 2px 7px;
+			border-radius: 99px;
+		}
+		.card {
+			background: #1e293b;
+			border-radius: 10px;
+			padding: 12px;
+			margin-bottom: 12px;
+		}
+		.row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 10px;
+		}
+		.row:last-child { margin-bottom: 0; }
+		label { font-size: 13px; color: #cbd5e1; }
+		select {
+			background: #0f172a;
+			color: #f8fafc;
+			border: 1px solid #334155;
+			border-radius: 6px;
+			padding: 5px 8px;
+			font-size: 12px;
+			width: 170px;
+			outline: none;
+		}
+		select:focus { border-color: #3b82f6; }
+		input[type="checkbox"] {
+			width: 18px;
+			height: 18px;
+			accent-color: #2563eb;
+			cursor: pointer;
+		}
+		.hint {
+			font-size: 11px;
+			color: #94a3b8;
+			margin-top: 8px;
+			line-height: 1.4;
+		}
+		.coffee-title {
+			font-size: 12px;
+			font-weight: 600;
+			color: #fbbf24;
+			margin-bottom: 8px;
+		}
+		.wallet-box {
+			background: #0f172a;
+			border: 1px solid #334155;
+			border-radius: 6px;
+			padding: 6px 8px;
+			margin-bottom: 6px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 6px;
+		}
+		.wallet-info {
+			overflow: hidden;
+		}
+		.wallet-label {
+			font-size: 10px;
+			color: #94a3b8;
+			display: block;
+		}
+		.wallet-addr {
+			font-size: 11px;
+			color: #e2e8f0;
+			font-family: monospace;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: block;
+			max-width: 205px;
+		}
+		.copy-btn {
+			background: #2563eb;
+			color: #fff;
+			border: none;
+			border-radius: 5px;
+			padding: 4px 8px;
+			font-size: 11px;
+			cursor: pointer;
+			flex-shrink: 0;
+		}
+		.copy-btn:hover { background: #1d4ed8; }
+		.footer {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			font-size: 11px;
+			color: #64748b;
+			margin-top: 4px;
+		}
+		.footer a {
+			color: #60a5fa;
+			text-decoration: none;
+			font-weight: 500;
+		}
+		.footer a:hover { text-decoration: underline; }
+	</style>
+</head>
+<body>
+	<div class="header">
+		<div class="brand">
+			<img src="img/icon_48.png" alt="Logo" />
+			<h1>RouterLang</h1>
+		</div>
+		<span class="badge">Xiaomi & TP-Link</span>
+	</div>
+
+	<div class="card">
+		<div class="row">
+			<label for="enableToggle">Перевод / Translate</label>
+			<input type="checkbox" id="enableToggle" checked />
+		</div>
+		<div class="row">
+			<label for="langSelect">Язык / Language</label>
+			<select id="langSelect">
+				<option value="ru">Русский (Словарь + Авто)</option>
+				<option value="en">English (Словарь + Авто)</option>
+				<option value="kk">Қазақша (Kazakh)</option>
+				<option value="de">Deutsch (German)</option>
+				<option value="es">Español (Spanish)</option>
+				<option value="fr">Français (French)</option>
+				<option value="pt">Português (Portuguese)</option>
+				<option value="tr">Türkçe (Turkish)</option>
+				<option value="pl">Polski (Polish)</option>
+				<option value="it">Italiano (Italian)</option>
+				<option value="uk">Українська (Ukrainian)</option>
+				<option value="zh-CN">中文 (Оригинал / Original)</option>
+			</select>
+		</div>
+		<div class="hint" id="statusHint">После смены языка обновите страницу роутера (F5).</div>
+	</div>
+
+	<div class="card">
+		<div class="coffee-title">☕ Угостить автора кофе / Buy me a coffee</div>
+		<div class="wallet-box">
+			<div class="wallet-info">
+				<span class="wallet-label">USDT (TRC-20 / Tron)</span>
+				<span class="wallet-addr" id="usdtAddr">TW8CV9rDK4J7TRwXanwa9UhMY5dUvWZASM</span>
+			</div>
+			<button class="copy-btn" data-target="usdtAddr">Copy</button>
+		</div>
+		<div class="wallet-box" style="margin-bottom:0;">
+			<div class="wallet-info">
+				<span class="wallet-label">PERL (Pearl)</span>
+				<span class="wallet-addr" id="perlAddr">prl1pg8yara8lcwjemlp6mf2lfggwup78cwm3dd92ycs5rmzrgvt4zprsq2elhg</span>
+			</div>
+			<button class="copy-btn" data-target="perlAddr">Copy</button>
+		</div>
+	</div>
+
+	<div class="footer">
+		<span>by @vectorlands-collab</span>
+		<a href="https://github.com/vectorlands-collab/RouterLang" target="_blank" rel="noopener">GitHub проекта ↗</a>
+	</div>
+
+	<script src="js/popup.js"></script>
+</body>
+</html>

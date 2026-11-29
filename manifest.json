@@ -1,0 +1,76 @@
+{
+	"manifest_version": 3,
+	"name": "RouterLang — CN Router Translator",
+	"version": "1.0.0",
+	"description": "Multilingual translator for Chinese Xiaomi and TP-Link router web interfaces (local dictionary + Google Translate fallback).",
+	"icons": {
+		"16": "img/icon_16.png",
+		"48": "img/icon_48.png",
+		"128": "img/icon_128.png"
+	},
+	"permissions": [
+		"storage"
+	],
+	"host_permissions": [
+		"*://192.168.31.1/*",
+                "*://192.168.31.192/*",
+		"*://192.168.1.1/*",
+		"*://192.168.0.1/*",
+		"*://192.168.2.1/*",
+		"*://10.0.0.1/*",
+		"*://miwifi.com/*",
+		"*://*.miwifi.com/*",
+		"*://tplogin.cn/*",
+		"*://*.tplogin.cn/*",
+		"https://translate.googleapis.com/*"
+	],
+	"background": {
+		"service_worker": "js/background.js"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"lang/*.json",
+				"img/*"
+			],
+			"matches": [
+				"*://192.168.31.1/*",
+                                "*://192.168.31.192/*",
+				"*://192.168.1.1/*",
+				"*://192.168.0.1/*",
+				"*://192.168.2.1/*",
+				"*://10.0.0.1/*",
+				"*://miwifi.com/*",
+				"*://*.miwifi.com/*",
+				"*://tplogin.cn/*",
+				"*://*.tplogin.cn/*"
+			]
+		}
+	],
+	"content_scripts": [
+		{
+			"all_frames": true,
+			"js": [
+				"js/content.js"
+			],
+			"matches": [
+				"*://192.168.31.1/*",
+				"*://192.168.31.192/*",
+                                "*://192.168.1.1/*",
+				"*://192.168.0.1/*",
+				"*://192.168.2.1/*",
+				"*://10.0.0.1/*",
+				"*://miwifi.com/*",
+				"*://*.miwifi.com/*",
+				"*://tplogin.cn/*",
+				"*://*.tplogin.cn/*"
+			],
+			"run_at": "document_end"
+		}
+	],
+	"action": {
+		"default_title": "RouterLang",
+		"default_icon": "img/icon_16.png",
+		"default_popup": "popup.html"
+	}
+}
